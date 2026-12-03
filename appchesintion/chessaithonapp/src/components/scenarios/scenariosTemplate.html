@@ -12,10 +12,12 @@
 
         <div class="panel is-dark">
             <p class="panel-heading">Scenarios</p>
+
             <div class="panel-block has-background-white">
+               
                 <div class="field is-grouped is-grouped-multiline">
                     <p class="control">
-                        <button id="load-defaults-button" class="button is-small is-link is-outlined">
+                        <button id="load-defaults-button" class="button is-small is-link is-light">
                             <span>Load Default Scenarios</span>
                         </button>
                     </p>
@@ -40,7 +42,7 @@
                                 <input id="linktocsv" class="input is-small" type="text" placeholder="Link to csv">
                             </p>
                             <p class="control">
-                                <button class="button is-small is-info" id="buttonLink">
+                                <button class="button is-small is-link is-light" id="buttonLink">
                                     Load
                                 </button>
                             </p>
@@ -60,7 +62,7 @@
                     </p>
 
                     <p class="control">
-                        <button class="button" id="addYourFen">
+                        <button class="button is-link is-light" id="addYourFen">
                             Add
                         </button>
                     </p>
@@ -72,6 +74,7 @@
             <p class="panel-tabs has-background-white">
                 <a class="is-active" id="show_your_scenarios">Your Scenarios</a>
                 <a id="show_loaded_scenarios">Loaded Scenarios</a>
+                <a id="lesson_plans">Lesson Plans</a>
 
             </p>
 
@@ -101,6 +104,19 @@
 
                 </div>
                 <div id="loadedScenarios" class="scenariosListDiv">
+                </div>
+            </div>
+            <div id="lessonPlansDiv" class="has-background-white p-3 is-hidden">
+                <div class="level is-mobile mb-3">
+                    <div class="level-left">
+                        <h3 class="title is-5 mb-0"> Lesson Plans:</h3>
+                 
+                    </div>
+      
+                </div>
+                <div id="lessonPlans" class="scenariosListDiv">
+                     <p style="color:black">The ChessAIThon project has developed a set of lesson plans aimed at sharing knowledge of chess, programming, and artificial intelligence. In addition to free play, this platform provides the technical foundation to help deliver these lessons. Here is a brief summary of the lesson plans, and on the official website <a href="https://chessaithon.pixel-online.org/chess-problems-lesson-plan.php" target="_blank" rel="noopener noreferrer">https://chessaithon.pixel-online.org/chess-problems-lesson-plan.php</a> you will find the full instructions, extra materials, and links to help teachers organize programming, chess, and/or AI classes using the web application's scenarios section.</p>
+                   
                 </div>
             </div>
 

@@ -4,6 +4,8 @@ import style from "./style.css?inline"
 import { Chess, validateFen } from 'chess.js'
 import { BehaviorSubject, Subject, fromEvent, map, filter, tap, merge, switchMap, of, throttleTime, asyncScheduler, concat, take, concatMap, distinctUntilChanged } from 'rxjs';
 import { uciToMove, chessPiecesUnicode, loadLocalStorage, decodeIdentificator } from "../../chessUtils";
+import { lessonPlans } from "../lesson_plans/lesson.js";
+
 
 
 const createBestMoveSelector = (fen, bestMove) => {
@@ -140,6 +142,8 @@ class ScenariosComponent extends HTMLElement {
     const movesList = this.querySelector("#moves-list");
     const historyList = this.querySelector('#movesHistoryList');
     const currentFenDisplay = this.querySelector('#currentFen');
+    const lessonPlansDiv = this.querySelector("#lessonPlansDiv");
+    const lessonPlansList = this.querySelector("#lessonPlans");
 
     //Board
     const board = document.createElement("chess-board");
@@ -177,6 +181,15 @@ class ScenariosComponent extends HTMLElement {
 
 
 
+    // Lesson Plans
+    lessonPlans.forEach((lessonPlan) => {
+      console.log("Lesson Plan: ", lessonPlan.id);
+      const lessonPlanElement = document.createElement("lesson-plan");
+      lessonPlanElement.setAttribute("lesson-id", lessonPlan.id);
+     // lessonPlanElement.lessonPlan = lessonPlan.id;
+      lessonPlansList.append(lessonPlanElement);
+    });
+    
 
     const resetDisplayFen = () => {
       const fen = this.state.currentFen.getValue();
@@ -360,15 +373,28 @@ class ScenariosComponent extends HTMLElement {
     this.querySelector("#show_your_scenarios").addEventListener("click", () => {
       this.querySelector("#yourScenarios").classList.remove("is-hidden");
       this.querySelector("#loadedScenariosDiv").classList.add("is-hidden");
+      this.querySelector("#lessonPlansDiv").classList.add("is-hidden");
       this.querySelector("#show_your_scenarios").classList.add("is-active");
       this.querySelector("#show_loaded_scenarios").classList.remove("is-active");
+      this.querySelector("#lesson_plans").classList.remove("is-active");
     });
 
     this.querySelector("#show_loaded_scenarios").addEventListener("click", () => {
       this.querySelector("#yourScenarios").classList.add("is-hidden");
       this.querySelector("#loadedScenariosDiv").classList.remove("is-hidden");
+      this.querySelector("#lessonPlansDiv").classList.add("is-hidden");
       this.querySelector("#show_your_scenarios").classList.remove("is-active");
       this.querySelector("#show_loaded_scenarios").classList.add("is-active");
+      this.querySelector("#lesson_plans").classList.remove("is-active");
+    });
+
+    this.querySelector("#lesson_plans").addEventListener("click", () => {
+      this.querySelector("#yourScenarios").classList.add("is-hidden");
+      this.querySelector("#loadedScenariosDiv").classList.add("is-hidden");
+      this.querySelector("#lessonPlansDiv").classList.remove("is-hidden");
+      this.querySelector("#show_your_scenarios").classList.remove("is-active");
+      this.querySelector("#show_loaded_scenarios").classList.remove("is-active");
+      this.querySelector("#lesson_plans").classList.add("is-active");
     });
 
 
