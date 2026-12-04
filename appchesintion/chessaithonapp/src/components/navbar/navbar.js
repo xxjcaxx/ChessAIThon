@@ -19,6 +19,7 @@ class NavbarComponent extends HTMLElement {
       <div class="navbar-start">
       <a class="navbar-item" href="#home" class="is-active">Home</a>
       <a class="navbar-item" href="#scenarios">Chess scenarios</a>
+       <a class="navbar-item" href="#lesson-plans">Lesson Plans</a>
       <a class="navbar-item"  href="#play">Play Chess</a>
       <a class="navbar-item"  href="#representation">Chess representation</a>
       <a class="navbar-item"  href="#ai">Chess AI</a>

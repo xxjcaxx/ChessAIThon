@@ -4,6 +4,7 @@ const routes = new Map([
     ["", { component: "chess-home" }],
     ["#home", { component: "chess-home" }],
     ["#scenarios", { component: "chess-scenarios" }],
+    ["#lesson-plans", { component: "chess-lesson-plans" }],
     ["#play", { component: "chess-play" }],
     ["#representation", { component: "chess-representation" }],
     ["#ai", { component: "chess-ai-visualization" }],
